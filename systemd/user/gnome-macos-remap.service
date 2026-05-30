@@ -1,0 +1,13 @@
+[Unit]
+Description=GNOME macOS keyboard remap
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=3
+ExecStart=xremap --watch=device %h/.config/gnome-macos-remap/config.yml
+
+[Install]
+WantedBy=default.target

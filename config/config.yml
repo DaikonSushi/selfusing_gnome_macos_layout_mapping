@@ -1,0 +1,107 @@
+keypress_delay_ms: 10
+
+# Make the physical Ctrl keys behave like macOS Command, and make the
+# physical Command/Windows keys behave like Ctrl. The keymap entries below are
+# written from the post-modmap point of view, so Ctrl-* is the physical Command key.
+modmap:
+  - name: Make Command act as Ctrl
+    remap:
+      LeftCtrl: LeftMeta
+      LeftMeta: LeftCtrl
+      RightCtrl: RightMeta
+      RightMeta: RightCtrl
+
+keymap:
+  - name: Command+Left/Right as Home/End
+    remap:
+      Ctrl-Left: Home
+      Ctrl-Right: End
+      Shift-Ctrl-Left: Shift-Home
+      Shift-Ctrl-Right: Shift-End
+
+  - name: Delete word
+    remap:
+      Alt-Backspace: Ctrl-Backspace
+
+  - name: Delete complete line outside terminal
+    application:
+      not: org.gnome.Terminal
+    remap:
+      Ctrl-K: Ctrl-D
+
+  - name: Nautilus shortcuts
+    application:
+      only: org.gnome.Nautilus
+    remap:
+      Ctrl-Up: Alt-Up
+      Ctrl-Down: Enter
+      Ctrl-Backspace: Delete
+      Shift-Ctrl-Dot: Ctrl-H
+      Shift-Ctrl-G: Ctrl-L
+
+  - name: GNOME Terminal shortcuts
+    application:
+      only: org.gnome.Terminal
+    remap:
+      Ctrl-C: Shift-Super-C
+      Ctrl-V: Shift-Super-V
+      Ctrl-T: Shift-Super-T
+      Ctrl-N: Shift-Super-N
+      Ctrl-W: Shift-Super-W
+      Ctrl-Q: Shift-Super-Q
+      Ctrl-F: Shift-Super-F
+
+  - name: Terminal interrupt
+    application:
+      only: [org.gnome.Terminal, org.gnome.Console, org.gnome.Ptyxis]
+    remap:
+      Super-C: Ctrl-C
+
+  - name: Terminal control sequences for TUI tools
+    application:
+      only: [org.gnome.Terminal, org.gnome.Console, org.gnome.Ptyxis]
+    remap:
+      Super-Q: Ctrl-Q
+      Super-W: Ctrl-W
+      Super-E: Ctrl-R
+      Super-T: Ctrl-T
+      Super-Y: Ctrl-Y
+      Super-U: Ctrl-U
+      Super-O: Ctrl-O
+      Super-P: Ctrl-P
+      Super-KEY_RIGHTBRACE: Ctrl-KEY_RIGHTBRACE
+      Super-A: Ctrl-A
+      Super-S: Ctrl-S
+      Super-D:
+        launch: ["sh", "~/.local/bin/terminal-console-ctrl-d.sh"]
+      Super-F: Ctrl-F
+      Super-G: Ctrl-G
+      Super-H: Ctrl-H
+      Super-J: Ctrl-J
+      Super-K: Ctrl-K
+      Super-L: Ctrl-L
+      Super-Z: Ctrl-Z
+      Super-X: Ctrl-X
+      Super-V: Ctrl-V
+      Super-B: Ctrl-B
+      Super-N: Ctrl-N
+      Super-KEY_SLASH: Ctrl-KEY_SLASH
+
+  - name: Console and Ptyxis shortcuts
+    application:
+      only: [org.gnome.Console, org.gnome.Ptyxis]
+    remap:
+      Ctrl-C: Ctrl-Shift-C
+      Ctrl-V: Ctrl-Shift-V
+      Ctrl-N: Ctrl-Shift-N
+      Ctrl-Q: Ctrl-Shift-Q
+      Ctrl-T: Ctrl-Shift-T
+      Ctrl-W: Ctrl-Shift-W
+      Ctrl-F: Shift-Ctrl-F
+
+  - name: Eclipse context assist and switch header/source
+    application:
+      only: Eclipse
+    remap:
+      Super-KEY_SPACE: Alt-KEY_SPACE
+      Super-KEY_TAB: Alt-KEY_TAB
